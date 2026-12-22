@@ -1,8 +1,8 @@
 
-import { ApiParams } from "../api";
-import { generateQueryParameters } from "./util";
-import { redactBody, redactHeaders } from "./redact";
-import LibLogger from "../logger";
+import { ApiParams } from "../api.js";
+import { generateQueryParameters } from "./util.js";
+import { redactBody, redactHeaders } from "./redact.js";
+import LibLogger from "../logger.js";
 
 const logger = LibLogger.get("api", "httpFile");
 

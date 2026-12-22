@@ -1,6 +1,6 @@
-import { ApiParams } from "../api";
-import { generateQueryParameters } from "./util";
-import { type ErrorInfo, FjellHttpError } from "../errors/FjellHttpError";
+import { ApiParams } from "../api.js";
+import { generateQueryParameters } from "./util.js";
+import { type ErrorInfo, FjellHttpError } from "../errors/FjellHttpError.js";
 
 export interface UploadAsyncMethodOptions {
   method: string,

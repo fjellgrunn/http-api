@@ -1,7 +1,7 @@
-import { ApiParams } from "../api";
-import { getHttp } from "./http";
+import { ApiParams } from "../api.js";
+import { getHttp } from "./http.js";
 
-import LibLogger from "../logger";
+import LibLogger from "../logger.js";
 
 const logger = LibLogger.get("api", "optionsMethod");
 
