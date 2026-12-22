@@ -1,15 +1,15 @@
 // Simple API wrappers for easier use in examples and basic usage
-import { getMethod, GetMethodOptions } from "./api/getMethod";
-import { postMethod, PostMethodOptions } from "./api/postMethod";
-import { putMethod, PutMethodOptions } from "./api/putMethod";
-import { optionsMethod, OptionsMethodOptions } from "./api/optionsMethod";
-import { connectMethod, ConnectMethodOptions } from "./api/connectMethod";
-import { traceMethod, TraceMethodOptions } from "./api/traceMethod";
-import { patchMethod, PatchMethodOptions } from "./api/patchMethod";
-import { deleteMethod as deleteMethodFactory, DeleteMethodOptions } from "./api/deleteMethod";
-import { postFileMethod as postFileMethodFactory, PostFileMethodOptions } from "./api/postFileMethod";
-import { uploadAsyncMethod as uploadAsyncMethodFactory, UploadAsyncMethodOptions } from "./api/uploadAsyncMethod";
-import type { ApiParams } from "./api";
+import { getMethod, GetMethodOptions } from "./api/getMethod.js";
+import { postMethod, PostMethodOptions } from "./api/postMethod.js";
+import { putMethod, PutMethodOptions } from "./api/putMethod.js";
+import { optionsMethod, OptionsMethodOptions } from "./api/optionsMethod.js";
+import { connectMethod, ConnectMethodOptions } from "./api/connectMethod.js";
+import { traceMethod, TraceMethodOptions } from "./api/traceMethod.js";
+import { patchMethod, PatchMethodOptions } from "./api/patchMethod.js";
+import { deleteMethod as deleteMethodFactory, DeleteMethodOptions } from "./api/deleteMethod.js";
+import { postFileMethod as postFileMethodFactory, PostFileMethodOptions } from "./api/postFileMethod.js";
+import { uploadAsyncMethod as uploadAsyncMethodFactory, UploadAsyncMethodOptions } from "./api/uploadAsyncMethod.js";
+import type { ApiParams } from "./api.js";
 
 // Extended options interfaces that include commonly used properties
 export interface SimpleGetOptions extends Partial<GetMethodOptions> {

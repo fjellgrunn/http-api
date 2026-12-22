@@ -1,4 +1,4 @@
-import { ApiParams } from "../api";
+import { ApiParams } from "../api.js";
 import {
   BadRequestError,
   ClientError,
@@ -14,12 +14,12 @@ import {
   ServiceUnavailableError,
   TooManyRequestsError,
   UnauthorizedError
-} from "../errors";
-import { type ErrorInfo, FjellHttpError } from "../errors/FjellHttpError";
-import { generateQueryParameters } from "./util";
-import { redactBody, redactHeaders, redactUrl, sanitizeRequestInfo } from "./redact";
+} from "../errors.js";
+import { type ErrorInfo, FjellHttpError } from "../errors/FjellHttpError.js";
+import { generateQueryParameters } from "./util.js";
+import { redactBody, redactHeaders, redactUrl, sanitizeRequestInfo } from "./redact.js";
 
-import LibLogger from "../logger";
+import LibLogger from "../logger.js";
 
 const logger = LibLogger.get("api", "http");
 

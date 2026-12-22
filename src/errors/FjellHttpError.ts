@@ -1,4 +1,4 @@
-import { sanitizeRequestInfo } from "../api/redact";
+import { sanitizeRequestInfo } from "../api/redact.js";
 
 /**
  * ErrorInfo type from @fjell/core

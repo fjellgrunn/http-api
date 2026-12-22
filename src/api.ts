@@ -1,13 +1,13 @@
-import { deleteMethod, DeleteMethodOptions } from "./api/deleteMethod";
-import { getMethod, GetMethodOptions } from "./api/getMethod";
-import { postMethod, PostMethodOptions } from "./api/postMethod";
-import { putMethod, PutMethodOptions } from "./api/putMethod";
-import { optionsMethod, OptionsMethodOptions } from "./api/optionsMethod";
-import { connectMethod, ConnectMethodOptions } from "./api/connectMethod";
-import { traceMethod, TraceMethodOptions } from "./api/traceMethod";
-import { patchMethod, PatchMethodOptions } from "./api/patchMethod";
-import { postFileMethod, PostFileMethodOptions } from "./api/postFileMethod";
-import { uploadAsyncMethod, UploadAsyncMethodOptions } from "./api/uploadAsyncMethod";
+import { deleteMethod, DeleteMethodOptions } from "./api/deleteMethod.js";
+import { getMethod, GetMethodOptions } from "./api/getMethod.js";
+import { postMethod, PostMethodOptions } from "./api/postMethod.js";
+import { putMethod, PutMethodOptions } from "./api/putMethod.js";
+import { optionsMethod, OptionsMethodOptions } from "./api/optionsMethod.js";
+import { connectMethod, ConnectMethodOptions } from "./api/connectMethod.js";
+import { traceMethod, TraceMethodOptions } from "./api/traceMethod.js";
+import { patchMethod, PatchMethodOptions } from "./api/patchMethod.js";
+import { postFileMethod, PostFileMethodOptions } from "./api/postFileMethod.js";
+import { uploadAsyncMethod, UploadAsyncMethodOptions } from "./api/uploadAsyncMethod.js";
 
 // Export option types for external use
 export type {
