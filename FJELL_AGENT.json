@@ -1,0 +1,62 @@
+{
+  "format": "fjell.agent/1",
+  "id": "http-api",
+  "title": "HTTP contract",
+  "role": "http-api",
+  "language": "typescript",
+  "distribution": {
+    "name": "@fjell/http-api",
+    "channel": "npm",
+    "version": "5.0.2",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "The wire format has to recover a typed address and distinguish absence from a failed request. Define both before generating a client.",
+    "skip": "A single in-process function has no HTTP status or path convention to reconcile.",
+    "boundary": "Paths usually run from the root to the child. The key's location list starts at the closest parent. Test the reversal at one explicit boundary."
+  },
+  "integration": {
+    "surface": [
+      "get",
+      "NotFoundError"
+    ],
+    "approach": "Exercise a local HTTP responder. Test a valid JSON response, a missing result and a transport error independently. Inspect the dependency tree if an error from another package copy fails an instanceof check.",
+    "discovery": "Look in the exact installed package directory selected by the consumer's lockfile. Multiple copies can coexist."
+  },
+  "exercise": {
+    "task": "Document one GET from encoded URL to typed key and back. Define the application response for a missing entry, permission denial and transport failure.",
+    "accept": "A valid route reconstructs entry 0 under the intended account. A successful response has the agreed fields and content type.",
+    "reject": "Return a server failure or interrupt the request. The client must not cache a missing entry or treat this as an empty success.",
+    "report": "Give the synthetic route, reconstructed key and a table of observed statuses or typed errors."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/http-api",
+    "revision": "8be0b465f8f8cb71c60ebcb65d3d6b7e85aa89d8",
+    "referenceVersion": "5.0.1",
+    "path": "tests/api/getMethod.test.ts",
+    "sha256": "114ba70386866da898d55920e3fc31dd037afc10807c8c44d87633b61578c32b",
+    "url": "https://github.com/fjellgrunn/http-api/blob/8be0b465f8f8cb71c60ebcb65d3d6b7e85aa89d8/tests/api/getMethod.test.ts",
+    "requirements": "Use Node.js 24 and the source lockfile. Run npm test separately for broader coverage. Some full test scripts also run formatting or generate output.",
+    "sourceCommands": [
+      "npm ci",
+      "npx --no-install vitest run tests/api/getMethod.test.ts"
+    ]
+  },
+  "related": [
+    "client-api",
+    "express-router",
+    "validation"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}
