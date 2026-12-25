@@ -6,6 +6,8 @@
 
 > Put the HTTP boundary behind a small interface. Check success and failure on the same path and preserve the original request identity.
 
+**Working with a coding agent?** This branch carries 4.4.68-dev.0. For [@fjell/http-api 5.0.2](https://github.com/fjellgrunn/http-api/blob/b8eb2ab943972833725a559d4d11585877a9ab1a/AGENTS.md), open the [contract](https://github.com/fjellgrunn/http-api/blob/b8eb2ab943972833725a559d4d11585877a9ab1a/FJELL_AGENT.json) and the [tested example](https://github.com/fjellgrunn/example-node/blob/e2e65a79e7de063ed90d258fa3e14faca21c11ce/examples/http-api.mts). [Choose the matching guide](AGENTS.md) before asking for a change. The example below uses 5.0.1.
+
 ## Can the caller tell a missing player from a successful response?
 
 **[@fjell/http-api@5.0.1](https://github.com/fjellgrunn/http-api/tree/8be0b465f8f8cb71c60ebcb65d3d6b7e85aa89d8) · Node.js 22 + 24**

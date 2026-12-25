@@ -118,7 +118,7 @@ export function redactUrl(url: string): string {
   }
   return url.replace(
     /([?&])([^=&#=]+)=([^&#]*)/g,
-    (match, prefix: string, key: string, _value: string) => {
+    (match, prefix: string, key: string) => {
       if (SENSITIVE_QUERY_PARAMS.test(key)) {
         return `${prefix}${key}=${REDACTED}`;
       }

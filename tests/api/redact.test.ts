@@ -114,3 +114,43 @@ describe('redactUrl', () => {
     expect(redactUrl('')).toBe('');
   });
 });
+
+describe('request summaries for diagnostics', () => {
+  it('preserves missing headers and copies the public entries of a Headers instance', () => {
+    expect(redactHeaders(null)).toBeUndefined();
+    const headers = new Headers({ 'X-Access-Token': 'test-value', Accept: 'application/json' });
+    expect(redactHeaders(headers)).toEqual({ 'x-access-token': REDACTED, accept: 'application/json' });
+    expect(headers.get('x-access-token')).toBe('test-value');
+  });
+
+  it('preserves zero, false and empty values while summarizing collections', () => {
+    for (const value of [0, false, '', null, undefined]) {
+      expect(redactBody(value)).toBe(value);
+    }
+    expect(redactBody([{ team: 0 }, { team: 1 }])).toBe('[Array(2)]');
+  });
+
+  it('omits file contents, form submissions and binary bodies', () => {
+    const form = new FormData();
+    form.append('name', 'example');
+    for (const body of [form, new Blob(['example']), Buffer.from('example')]) {
+      expect(redactBody(body)).toBe('[BinaryOrFormData]');
+    }
+  });
+
+  it('truncates only after the limit and redacts sensitive fields before truncation', () => {
+    const limit = 'z'.repeat(200);
+    const text = limit + 'x';
+    expect(redactBody(limit)).toBe(limit);
+    expect(redactBody(text)).toBe(limit + '…[truncated]');
+    const body = Object.freeze({ note: text, apiKey: text, extra: { content: text }, score: 0 });
+    expect(redactBody(body)).toEqual({
+      note: limit + '…[truncated]', apiKey: REDACTED, extra: '[Object]', score: 0,
+    });
+  });
+
+  it('keeps the player identifier while redacting each matching query value', () => {
+    expect(redactUrl('/players?key=first&player=0&key=second#profile'))
+      .toBe('/players?key=[REDACTED]&player=0&key=[REDACTED]#profile');
+  });
+});
