@@ -1,4 +1,10 @@
+[![Fjell HTTP API · TypeScript. Requests and responses.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/http-api.jpg)](https://getfjell.com/http-api.html?language=typescript)
+
+[Field guide](https://getfjell.com/http-api.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-http-api) · [Connections](https://getfjell.com/architecture.html?language=typescript#part-http-api) · [For agents](https://getfjell.com/agents.html)
+
 # @fjell/http-api
+
+> Put the HTTP boundary behind a small interface. Check success and failure on the same path and preserve the original request identity.
 
 A typed HTTP client library for the Fjell framework. It provides a simple, type-safe way to interact with REST APIs by making typed requests and receiving typed responses.
 
