@@ -6,6 +6,18 @@
 
 > Put the HTTP boundary behind a small interface. Check success and failure on the same path and preserve the original request identity.
 
+## Can the caller tell a missing player from a successful response?
+
+**[@fjell/http-api@5.0.1](https://github.com/fjellgrunn/http-api/tree/8be0b465f8f8cb71c60ebcb65d3d6b7e85aa89d8) · Node.js 22 + 24**
+
+Player 0 loaded. The second request returned a missing-player error.
+
+[Run the example](guide/usage.md) · [View source](https://github.com/fjellgrunn/example-node/blob/a67a9797ed28874a4d0cb6c7c2512ea2673ae076/examples/http-api.mts) · [Agent playbook](guide/playbooks.md) · [When to use it](guide/index.md)
+
+A warning about a non-structured response is expected for the plain 404. The test uses no authentication or external endpoint.
+
+> At verification, this branch carried 4.4.68-dev.0. Use the linked tag to reproduce @fjell/http-api@5.0.1.
+
 A typed HTTP client library for the Fjell framework. It provides a simple, type-safe way to interact with REST APIs by making typed requests and receiving typed responses.
 
 ## Installation
