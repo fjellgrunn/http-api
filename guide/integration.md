@@ -1,26 +1,32 @@
-# Connecting @fjell/http-api
+# @fjell/http-api · Integration
 
-**Branch differs.** At the time of this check `working` carried `4.4.68-dev.0`. Run the example against the release below. Recheck exports and tests before changing this branch.
+[npm 5.0.2](https://www.npmjs.com/package/@fjell/http-api/v/5.0.2) · [Release source](https://github.com/fjellgrunn/http-api/tree/b8eb2ab943972833725a559d4d11585877a9ab1a) · [Manifest](https://github.com/fjellgrunn/http-api/blob/b8eb2ab943972833725a559d4d11585877a9ab1a/package.json)
 
-## Where it fits
+This branch contains `4.4.68-dev.0`. The example installs **5.0.2** in a new directory. Use the release source above when inspecting its implementation.
 
-Map a typed Item path to a public route while keeping the client and server in agreement. Native routes are root first. Item locations are nearest parent first. A wire contract does not authenticate a request.
+## Send HTTP requests
 
-The [example](usage.md) makes one point observable. A local service returns JSON for player zero and a plain 404 for another player. The client checks the first payload and classifies the second result as NotFoundError. A warning about a non-structured response is expected for the plain 404. The test uses no authentication or external endpoint.
+Encode each ID as a path segment using the declared type. Set deadlines in the transport and keep a completed HTTP error distinct from a connection failure. An interrupted response can leave a write’s outcome unknown.
 
-## Two connections to consider
-
-| Neighbor | How the application uses it |
+| API | Use |
 | --- | --- |
-| [@fjell/client-api](https://getfjell.com/client-api.html?language=typescript) | Feed an encoded key through the Item client. Test both the request path and the error returned to the caller. |
-| [@fjell/logging](https://getfjell.com/logging.html?language=typescript) | Keep the status and operation for diagnostics. Leave headers and response bodies out of ordinary logs. |
+| `get` | Request a resource at a URL and handle the result or transport error. |
+| `getHttp`, `getHttpApi` | Configure the HTTP client for use across operations. |
+| `NotFoundError` | Handle an HTTP 404 independently from connection or authorization errors. |
 
-These are design choices. The actual direct Fjell relationships in the [release manifest](https://github.com/fjellgrunn/http-api/blob/8be0b465f8f8cb71c60ebcb65d3d6b7e85aa89d8/package.json) are listed below.
+Keep a missing record distinct from a timeout, a forbidden request or an unavailable server. Choose retry policies by operation and idempotency.
 
-[@fjell/core](https://getfjell.com/core.html?language=typescript), [@fjell/logging](https://getfjell.com/logging.html?language=typescript).
+## Direct dependencies
 
-## Try the boundary in your application
+Declared Fjell dependencies in the [release manifest](https://github.com/fjellgrunn/http-api/blob/b8eb2ab943972833725a559d4d11585877a9ab1a/package.json).
 
-Decode a route with a final segment of 0. Verify the full key and the exact route on re-encoding.
+- [`@fjell/core`](https://getfjell.com/core.html?language=typescript) · `5.0.3`
+- [`@fjell/logging`](https://getfjell.com/logging.html?language=typescript) · `5.0.2`
 
-Check an outcome and its side effects separately. Keep the authorization decision with the application. [Read the related chapters](https://getfjell.com/books.html#route-api) or [run the focused checks](playbooks.md).
+## Related APIs
+
+- [Client requests and response identity](https://getfjell.com/client-api.html?language=typescript)
+- [Route parameters and authorization](https://getfjell.com/express-router.html?language=typescript)
+- [Key equality and store behavior](https://getfjell.com/core.html?language=typescript)
+
+[Run the example](usage.md) · [Verify the result](playbooks.md)
