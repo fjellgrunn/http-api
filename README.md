@@ -1,26 +1,82 @@
-[![Fjell HTTP API · TypeScript. Requests and responses.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/http-api.jpg)](https://getfjell.com/http-api.html?language=typescript)
-
-[Field guide](https://getfjell.com/http-api.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-http-api) · [Connections](https://getfjell.com/architecture.html?language=typescript#part-http-api) · [For agents](https://getfjell.com/agents.html)
-
 # @fjell/http-api
 
-> Put the HTTP boundary behind a small interface. Check success and failure on the same path and preserve the original request identity.
+Sends requests from a TypeScript application and maps HTTP responses to values or errors. Use it when you need transport and status handling without a complete Item client.
 
-**Working with a coding agent?** This branch carries 4.4.68-dev.0. For [@fjell/http-api 5.0.2](https://github.com/fjellgrunn/http-api/blob/b8eb2ab943972833725a559d4d11585877a9ab1a/AGENTS.md), open the [contract](https://github.com/fjellgrunn/http-api/blob/b8eb2ab943972833725a559d4d11585877a9ab1a/FJELL_AGENT.json) and the [tested example](https://github.com/fjellgrunn/example-node/blob/e2e65a79e7de063ed90d258fa3e14faca21c11ce/examples/http-api.mts). [Choose the matching guide](AGENTS.md) before asking for a change. The example below uses 5.0.1.
+[npm 5.0.2](https://www.npmjs.com/package/@fjell/http-api/v/5.0.2) · [Release source](https://github.com/fjellgrunn/http-api/tree/b8eb2ab943972833725a559d4d11585877a9ab1a) · [Manifest](https://github.com/fjellgrunn/http-api/blob/b8eb2ab943972833725a559d4d11585877a9ab1a/package.json)
 
-## Can the caller tell a missing player from a successful response?
+This branch contains `4.4.68-dev.0`. The example installs **5.0.2** in a new directory. Use the release source above when inspecting its implementation.
 
-**[@fjell/http-api@5.0.1](https://github.com/fjellgrunn/http-api/tree/8be0b465f8f8cb71c60ebcb65d3d6b7e85aa89d8) · Node.js 22 + 24**
+## Handle a 404 separately from a successful read
 
-Player 0 loaded. The second request returned a missing-player error.
+This server accepts requests only on the local machine. A 404 produces NotFoundError. Other failures propagate to the caller.
 
-[Run the example](guide/usage.md) · [View source](https://github.com/fjellgrunn/example-node/blob/a67a9797ed28874a4d0cb6c7c2512ea2673ae076/examples/http-api.mts) · [Agent playbook](guide/playbooks.md) · [When to use it](guide/index.md)
+Save [http-api.mjs](https://github.com/fjellgrunn/http-api/blob/working/docs/http-api.mjs) in an empty directory. Run the following with Node.js 22.14+ or 24 and npm.
 
-A warning about a non-structured response is expected for the plain 404. The test uses no authentication or external endpoint.
+```sh
+npm install --save-exact @fjell/http-api@5.0.2
+node http-api.mjs
+```
 
-> At verification, this branch carried 4.4.68-dev.0. Use the linked tag to reproduce @fjell/http-api@5.0.1.
+```js
+import { createServer } from "node:http";
+import { once } from "node:events";
+import { get, NotFoundError } from "@fjell/http-api";
 
-A typed HTTP client library for the Fjell framework. It provides a simple, type-safe way to interact with REST APIs by making typed requests and receiving typed responses.
+const server = createServer((req, res) => {
+  const found = req.url === "/accounts/A/entries/0";
+  res.writeHead(found ? 200 : 404, { "Content-Type": "application/json" });
+  res.end(JSON.stringify(found ? { cents: 1250 } : { error: "missing" }));
+});
+server.listen(0, "127.0.0.1");
+try {
+  await once(server, "listening");
+  const url = "http://127.0.0.1:" + server.address().port + "/accounts/A/entries/";
+  console.log((await get(url + "0")).cents);
+  await get(url + "1");
+} catch (error) {
+  if (!(error instanceof NotFoundError)) throw error;
+  console.log("missing");
+} finally {
+  server.close();
+  server.closeAllConnections();
+}
+```
+
+Expected output
+
+```text
+1250
+missing
+```
+
+## Send HTTP requests
+
+Encode each ID as a path segment using the declared type. Set deadlines in the transport and keep a completed HTTP error distinct from a connection failure. An interrupted response can leave a write’s outcome unknown.
+
+| API | Use |
+| --- | --- |
+| `get` | Request a resource at a URL and handle the result or transport error. |
+| `getHttp`, `getHttpApi` | Configure the HTTP client for use across operations. |
+| `NotFoundError` | Handle an HTTP 404 independently from connection or authorization errors. |
+
+Keep a missing record distinct from a timeout, a forbidden request or an unavailable server. Choose retry policies by operation and idempotency.
+
+## Application checks
+
+Check request method, path and decoded body against a local responder. Simulate an absent record, an invalid response and a timeout. Reconcile an uncertain write with the server before retrying.
+
+## Documentation
+
+[API reference](https://getfjell.com/http-api.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-http-api) · [Dependencies](https://getfjell.com/architecture.html?language=typescript#part-http-api) · [Tests](https://getfjell.com/http-api.html?language=typescript#reference-check)
+
+[Integration and tests](https://github.com/fjellgrunn/http-api/blob/working/docs/README.md) · [More examples](https://getfjell.com/example-node.html#sample-http-api) · [Agent guide](https://getfjell.com/agents.html#guide-http-api)
+
+## Source branch
+
+The notes below refer to the earlier source line in this branch (`4.4.68-dev.0`). For the npm API and installation command, use the version listed above.
+
+<details>
+<summary>Earlier API notes and migration details</summary>
 
 ## Installation
 
@@ -136,3 +192,5 @@ Please report bugs and suggest features via the [issue tracker](https://github.c
 ## License
 
 Apache-2.0
+
+</details>

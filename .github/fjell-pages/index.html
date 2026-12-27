@@ -3,36 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0c3636">
-<meta name="description" content="Handles the HTTP transport used by the TypeScript client layer.">
-<meta property="og:title" content="Fjell HTTP API">
+<meta name="theme-color" content="#103937">
+<meta name="description" content="Sends requests from a TypeScript application and maps HTTP responses to values or errors. Use it when you need transport and status handling without a complete Item client.">
+<meta property="og:title" content="@fjell/http-api · Send HTTP requests">
 <meta property="og:image" content="https://fjellgrunn.github.io/http-api/http-api.webp">
 <meta property="og:image:alt" content="A ferry carries passengers across a glacial fjord">
-<title>HTTP API · Fjell</title>
+<title>@fjell/http-api · Send HTTP requests · Fjell</title>
 <link rel="canonical" href="https://getfjell.com/http-api.html">
 <link rel="icon" href="fjell.svg">
-<link rel="preload" href="fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="library.css?v=a85c5caa07929cf1">
+<link rel="stylesheet" href="library.css?v=9fe5e80d341156c5">
 <link rel="stylesheet" href="diagrams.css?v=95707baedd74f41c">
-<script src="links.js?v=3bfbfa6c2a889444" defer></script>
+<script src="links.js?v=37220277795cd688" defer></script>
 <script src="diagrams.js?v=73246821e0d92d3d" defer></script>
-<script src="editions.js?v=4dd3285d86f2de45" defer></script>
+<script src="editions.js?v=29bcd4b8e77cf7ee" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav aria-label="Guide"><a class="brand" href="https://getfjell.com/"><img alt="" width="45" height="45" src="fjell.svg">Fjell</a><a href="https://getfjell.com/http-api.html">Full guide</a><a class="mid" href="https://getfjell.com/components.html">Libraries</a><a href="https://github.com/fjellgrunn/http-api">GitHub <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></nav>
+<nav aria-label="Documentation">
+<a class="brand" href="https://getfjell.com/"><img alt="" width="36" height="36" src="fjell.svg">Fjell</a>
+<a class="optional" href="https://getfjell.com/getting-started.html">Get started</a>
+<a class="optional" href="https://getfjell.com/components.html">Libraries</a>
+<a href="https://getfjell.com/http-api.html">Full guide</a>
+<a href="https://github.com/fjellgrunn/http-api">GitHub</a>
+</nav>
 <main id="main">
-<header><div><div class="ey">Delivery / @fjell/http-api · 5.0.1</div>
-<h1>HTTP API</h1><p>Handles the HTTP transport used by the TypeScript client layer.</p>
-<div class="links"><a class="primary" href="#setup">Get started ↓</a><a href="#diagram">How it works ↓</a></div>
-</div>
-<figure class="cover"><img class="print" src="http-api.webp" width="758" height="502" alt="A ferry carries passengers across a glacial fjord" fetchpriority="high"><figcaption><b>FIG. 12</b> HTTP transport</figcaption></figure>
+<div class="intro">
+<header>
+<div class="ey">Delivery · 5.0.2</div>
+<h1>@fjell/http-api</h1>
+<p class="lead">Sends requests from a TypeScript application and maps HTTP responses to values or errors. Use it when you need transport and status handling without a complete Item client.</p>
+<p>Encode each ID as a path segment using the declared type. Set deadlines in the transport and keep a completed HTTP error distinct from a connection failure. An interrupted response can leave a write’s outcome unknown.</p>
+<div class="actions"><a class="primary" href="#exercise">Run the example</a><a href="#diagram">View the diagram</a></div>
 </header>
+<section class="setup" id="setup" aria-labelledby="install-title">
+<h2 id="install-title">Installation</h2>
+<div class="case-switch" role="group" aria-label="Choose a language" hidden><button type="button" value="typescript" aria-controls="edition-typescript">TypeScript</button><button type="button" value="python" aria-controls="edition-python">Python</button><button type="button" value="rust" aria-controls="edition-rust">Rust</button></div>
+<div class="edition" id="edition-typescript"><h3 class="static-label">TypeScript</h3>
+<div class="release"><strong>@fjell/http-api</strong><span><a href="https://www.npmjs.com/package/@fjell/http-api/v/5.0.2">npm · 5.0.2</a></span></div>
+<pre class="wrap" tabindex="0" aria-label="TypeScript setup"><code>npm install --save-exact @fjell/http-api@5.0.2</code></pre>
+<p>Use Node.js 22.14+ or 24 with npm.</p>
+<h3>Public API</h3><div class="api"><code>get</code><code>getHttp</code><code>getHttpApi</code><code>NotFoundError</code></div>
+<p><a href="https://github.com/fjellgrunn/http-api/tree/b8eb2ab943972833725a559d4d11585877a9ab1a">Versioned source</a> · <a href="https://getfjell.com/http-api.html?language=typescript#reference-check">TypeScript tests</a></p>
+</div>
+<div class="edition" id="edition-python"><h3 class="static-label">Python</h3>
+<div class="release"><strong>fjell-http-api</strong><span>Source preview · 0d920b3f0</span></div>
+<pre class="wrap" tabindex="0" aria-label="Python setup"><code>python -m pip install &#x27;fjell-http-api @ git+https://github.com/fjellgrunn/python-http-api@0d920b3f0a9ebc4cf7beefa4ae684ddbc1a02167&#x27;</code></pre>
+<p>Use Python 3.11 or later with Git in a virtual environment.</p><p>Describe typed route segments, convert between paths and Item keys and represent a response. The application supplies the network transport.</p>
+<h3>Public API</h3><div class="api"><code>Segment</code><code>Route</code><code>Response</code></div>
+<p><a href="https://github.com/fjellgrunn/python-http-api/tree/0d920b3f0a9ebc4cf7beefa4ae684ddbc1a02167">Versioned source</a> · <a href="https://getfjell.com/http-api.html?language=python#reference-check">Python tests</a></p>
+</div>
+<div class="edition" id="edition-rust"><h3 class="static-label">Rust</h3>
+<div class="release"><strong>fjell-http-api</strong><span>Source preview · 498540b43</span></div>
+<pre class="wrap" tabindex="0" aria-label="Rust setup"><code>fjell-http-api = { git = &quot;https://github.com/fjellgrunn/rust-http-api&quot;, rev = &quot;498540b438e82639729866843aef83e8643cbca2&quot; }</code></pre>
+<p>Add this entry to <code>[dependencies]</code> in Cargo.toml. Use Rust 1.89 or later and Git.</p><p>Declare route segment types, parse a root-first path into an Item key and construct a response. Supply the network transport separately.</p>
+<h3>Public API</h3><div class="api"><code>IdType</code><code>Segment</code><code>Route</code><code>Response</code></div>
+<p><a href="https://github.com/fjellgrunn/rust-http-api/tree/498540b438e82639729866843aef83e8643cbca2">Versioned source</a> · <a href="https://getfjell.com/http-api.html?language=rust#reference-check">Rust tests</a></p>
+</div>
+</section>
+</div>
+<section class="example" id="exercise" aria-labelledby="exercise-title">
+<div>
+<div class="ey">Node.js example</div>
+<h2 id="exercise-title">Handle a 404 separately from a successful read</h2>
+<p>This server accepts requests only on the local machine. A 404 produces NotFoundError. Other failures propagate to the caller.</p>
+<p>In an empty directory, <a href="http-api.mjs" download>save http-api.mjs</a>. Run these commands with Node.js 22.14+ or 24.</p>
+<h3>Install and run</h3>
+<pre class="wrap" tabindex="0" aria-label="Install and run"><code>npm install --save-exact @fjell/http-api@5.0.2
+node http-api.mjs</code></pre>
+<h3>Expected output</h3>
+<pre class="wrap output" tabindex="0" aria-label="Expected output"><code>1250
+missing</code></pre>
+</div>
+<div>
+<div class="source-head"><code>http-api.mjs</code><a href="http-api.mjs" download>Download source</a></div>
+<pre class="wrap" tabindex="0" aria-label="Example program"><code>import { createServer } from &quot;node:http&quot;;
+import { once } from &quot;node:events&quot;;
+import { get, NotFoundError } from &quot;@fjell/http-api&quot;;
+
+const server = createServer((req, res) =&gt; {
+  const found = req.url === &quot;/accounts/A/entries/0&quot;;
+  res.writeHead(found ? 200 : 404, { &quot;Content-Type&quot;: &quot;application/json&quot; });
+  res.end(JSON.stringify(found ? { cents: 1250 } : { error: &quot;missing&quot; }));
+});
+server.listen(0, &quot;127.0.0.1&quot;);
+try {
+  await once(server, &quot;listening&quot;);
+  const url = &quot;http://127.0.0.1:&quot; + server.address().port + &quot;/accounts/A/entries/&quot;;
+  console.log((await get(url + &quot;0&quot;)).cents);
+  await get(url + &quot;1&quot;);
+} catch (error) {
+  if (!(error instanceof NotFoundError)) throw error;
+  console.log(&quot;missing&quot;);
+} finally {
+  server.close();
+  server.closeAllConnections();
+}
+</code></pre>
+</div>
+</section>
 <section class="operation-chart" id="diagram" data-flow="http-api" aria-labelledby="flow-title-http-api">
 <div class="flow-head"><span>Compare outcomes</span><a href="https://getfjell.com/diagrams.html#flow-http-api">All diagrams →</a></div>
-<h2 id="flow-title-http-api">Did the write arrive?</h2>
+<h2 id="flow-title-http-api">Confirmed and uncertain write outcomes</h2>
 <div class="case-switch" role="group" aria-label="Compare outcomes for http transport" hidden><button type="button" data-show="confirmed" aria-controls="http-api-confirmed">Confirmed</button><button type="button" data-show="lost-reply" aria-controls="http-api-lost-reply">Lost reply</button></div>
 <div class="scenes" aria-live="polite" aria-atomic="true"><figure class="case" data-scenario="confirmed" id="http-api-confirmed">
 
@@ -44,50 +116,17 @@
 <figcaption><b>Lost reply</b> A missing response leaves the client uncertain about the write. Consult a receipt or read back the authoritative state before retrying.</figcaption>
 </figure></div>
 </section>
-<section class="spread">
-<div><div class="ey">In an application</div><h2>Carry a request across HTTP</h2><p>The path starts at the account and ends at the entry. The key lists the nearest parent first. Preserve numeric zero, encode each path segment and send credentials only to the intended origin. Set deadlines and treat an interrupted write as an unknown outcome.</p></div>
-<div><div class="ey">For people and agents</div><h2>Test the result</h2><p>Capture a synthetic request and assert the path, method and response. Simulate a timeout after a successful create. Reconcile with the stored Item before issuing another write.</p>
-<div class="links"><a href="https://getfjell.com/agents.html">Playbooks →</a><a href="https://getfjell.com/studio/index.html">Open Studio →</a></div></div>
-</section>
-<section id="setup" class="setup band">
-<div class="ey">Set up a project</div><h2>Choose your language</h2>
-<p>The Node.js command pins a published release. The Python and Rust links point to specific source revisions. Review the <a href="https://getfjell.com/languages.html#row-http-api">differences between editions</a>.</p>
-<div class="case-switch" role="group" aria-label="Choose an edition" hidden><button type="button" value="typescript" aria-controls="edition-typescript">TypeScript</button><button type="button" value="rust" aria-controls="edition-rust">Rust</button><button type="button" value="python" aria-controls="edition-python">Python</button></div>
-<div aria-live="polite"><div class="code-panel" data-variant="typescript" id="edition-typescript"><strong class="static-label">TypeScript</strong><pre><code data-npm="http-api"><!--email_off-->npm install --save-exact @fjell/http-api@5.0.1<!--/email_off--></code></pre>
-<p>Check your runtime and peer requirements in the <a href="https://github.com/fjellgrunn/http-api#readme">TypeScript package guide <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a> and <a href="https://getfjell.com/v5-preview.html">Fjell 5 migration guide</a>.</p></div><div class="code-panel" data-variant="rust" id="edition-rust"><strong class="static-label">Rust</strong><pre><code data-cargo="http-api">fjell-http-api = { git = "https://github.com/fjellgrunn/rust-http-api", rev = "498540b438e82639729866843aef83e8643cbca2" }</code></pre>
-<p>Typed paths with Route. Add the dependency under <code>[dependencies]</code> in <code>Cargo.toml</code> with Rust 1.89+. Use <code>fjell_http_api</code>.</p>
-<p><a href="https://github.com/fjellgrunn/rust-http-api">Rust source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a> · <a href="https://github.com/fjellgrunn/rust-http-api/blob/498540b438e82639729866843aef83e8643cbca2/docs/playbooks.md">Playbook <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></p></div><div class="code-panel" data-variant="python" id="edition-python"><strong class="static-label">Python</strong><pre><code data-pip="http-api"><!--email_off-->python -m pip install 'fjell-http-api @ git+https://github.com/fjellgrunn/python-http-api@0d920b3f0a9ebc4cf7beefa4ae684ddbc1a02167'<!--/email_off--></code></pre>
-<p>Typed paths with Route. Install in an active Python 3.11+ virtual environment with Git. Import <code>fjell_http_api</code>.</p>
-<p><a href="https://github.com/fjellgrunn/python-http-api">Python source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a> · <a href="https://github.com/fjellgrunn/python-http-api/blob/0d920b3f0a9ebc4cf7beefa4ae684ddbc1a02167/docs/playbooks.md">Playbook <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></p></div></div></section>
-<section class="band spread" id="exercise">
-<div><div class="ey">Node.js Lab / @fjell/http-api</div>
-<h2>Can the caller tell a missing player from a successful response?</h2><p>A local service returns JSON for player zero and a plain 404 for another player. The client checks the first payload and classifies the second result as NotFoundError.</p>
-<div class="links"><a href="https://github.com/fjellgrunn/example-node/blob/a67a9797ed28874a4d0cb6c7c2512ea2673ae076/examples/http-api.mts">View the program <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a><a href="https://github.com/fjellgrunn/example-node/releases/tag/v0.1.0">Get the lab <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></div></div>
-<div><div class="ey">Observed on Node 22 + 24</div><p><strong>Player 0 loaded. The second request returned a missing-player error.</strong></p>
-<p>A warning about a non-structured response is expected for the plain 404. The test uses no authentication or external endpoint.</p></div></section>
-<section class="spread" id="decision">
-<div><div class="ey">Choosing a component</div><h2>When to use HTTP API</h2>
-<p>Map a typed Item path to a public route while keeping the client and server in agreement.</p>
-<p>Native routes are root first. Item locations are nearest parent first. A wire contract does not authenticate a request.</p>
-<div class="links"><a href="https://getfjell.com/navigator.html#choose">Compare options →</a><a href="https://getfjell.com/agents/http-api.json">For agents (JSON)</a></div></div>
-<div><div class="ey">Field Library / Api</div>
-<h2>Which fields and identifiers should cross a public interface?</h2>
-<p>Decode a route with a final segment of 0. Verify the full key and the exact route on re-encoding.</p>
-<div class="links"><a href="https://getfjell.com/books.html#route-api">Read the chapters →</a><a href="https://github.com/fjellgrunn/http-api/tree/8be0b465f8f8cb71c60ebcb65d3d6b7e85aa89d8">TypeScript v5.0.1 source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></div></div>
-</section>
-<section class="band"><div class="ey">Library map</div>
-<h2>What connects to HTTP API?</h2>
-<a href="https://getfjell.com/architecture.html#part-http-api">See all the connections →</a>
-<div class="near"><a href="https://getfjell.com/client-api.html"><img class="print" src="client-api.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>Client API →</strong><span>Adapts primary and contained operations to a configured HTTP API.</span></a><a href="https://getfjell.com/express-router.html"><img class="print" src="express-router.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>Express Router →</strong><span>Maps collection and Item routes onto server operations in Express.</span></a><a href="https://getfjell.com/core.html"><img class="print" src="core.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>Core →</strong><span>Provides shared operation utilities, key handling and errors used by server and client libraries.</span></a></div>
+<section class="notes" id="decision">
+<div><h2>Send HTTP requests</h2>
+<p>Keep a missing record distinct from a timeout, a forbidden request or an unavailable server. Choose retry policies by operation and idempotency.</p>
+<h3>What to verify</h3><p>Check request method, path and decoded body against a local responder. Simulate an absent record, an invalid response and a timeout. Reconcile an uncertain write with the server before retrying.</p>
+<p><a href="https://getfjell.com/http-api.html#reference-check">Implementation checks</a> · <a href="https://getfjell.com/agents.html#guide-http-api">API guide for agents</a></p>
+</div>
+<div><h2>Related libraries</h2><ul><li><a href="https://getfjell.com/client-api.html">Client requests and response identity</a></li><li><a href="https://getfjell.com/express-router.html">Route parameters and authorization</a></li><li><a href="https://getfjell.com/core.html">Key equality and store behavior</a></li></ul>
+<p><a href="https://getfjell.com/architecture.html#part-http-api">Dependencies</a> · <a href="https://getfjell.com/navigator.html#choose">Compare adapters</a></p>
+</div>
 </section>
 </main>
-<footer><a class="brand" href="https://getfjell.com/"><img alt="" width="45" height="45" src="fjell.svg">Fjell</a><a href="https://getfjell.com/v5-preview.html">Fjell 5 migration</a><a href="https://getfjell.com/diagrams.html">All diagrams</a><a href="https://getfjell.com/verification.html">Tested revisions</a></footer>
-</body></html>
+<footer><a href="https://getfjell.com/items.html">Items and keys</a><a href="https://getfjell.com/storage.html">Storage adapters</a><a href="https://getfjell.com/v5-preview.html">Fjell 5 migration</a><a href="https://getfjell.com/example-node.html#case-http-api">Node.js Lab</a><a href="https://getfjell.com/agents/http-api.json">API metadata (JSON)</a></footer>
+</body>
+</html>
