@@ -21,6 +21,22 @@ describe('redactHeaders', () => {
 });
 
 describe('redactBody', () => {
+  it('handles empty, long, binary and collection bodies safely', () => {
+    expect(redactBody('')).toBe('');
+    expect(redactBody('x'.repeat(201))).toContain('[truncated]');
+    expect(redactBody(42)).toBe(42);
+    expect(redactBody([1, 2])).toBe('[Array(2)]');
+    expect(redactBody(new Blob(['secret']))).toBe('[BinaryOrFormData]');
+    expect(redactBody({ description: 'x'.repeat(201), nested: { secret: 'x' } })).toEqual({
+      description: `${'x'.repeat(200)}…[truncated]`,
+      nested: '[Object]',
+    });
+    expect(redactHeaders(null)).toBeUndefined();
+    expect(redactHeaders(new Headers({ authorization: 'Bearer secret', accept: 'application/json' }))).toEqual({
+      authorization: REDACTED,
+      accept: 'application/json',
+    });
+  });
   it('redacts sensitive fields and truncates long strings', () => {
     expect(redactBody({
       email: 'a@b.com',
